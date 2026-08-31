@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>十個沒有標準答案的問題</title>
+
+<!-- 分享到 FB / LINE 時的預覽文字 -->
+<meta property="og:title" content="十個問題，沒有一題有標準答案">
+<meta property="og:description" content="關於變老這件事，我們很少認真問過自己。兩分鐘，看看你和大家想的一不一樣。">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12343B; --paper:#FBF7F0; --orange:#E8552D; --amber:#F4A93C;
+  --teal:#028090; --slate:#6B8E95;
+  --line:rgba(18,52,59,.14); --muted:rgba(18,52,59,.6);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.7;letter-spacing:.01em;min-height:100vh}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:2px}
+
+#spine{position:fixed;top:0;left:0;width:4px;height:100vh;background:rgba(18,52,59,.08);z-index:20}
+#spineFill{width:100%;height:0;background:var(--teal);transition:height .45s cubic-bezier(.4,0,.2,1)}
+
+.wrap{max-width:660px;margin:0 auto;padding:0 24px 80px 28px}
+.screen{display:none}
+.screen.on{display:block}
+
+#intro{padding-top:14vh}
+.kicker{font-size:15px;color:var(--teal);font-weight:500;margin:0 0 20px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,8.5vw,54px);
+  line-height:1.28;margin:0 0 4px;letter-spacing:.02em}
+h1 .rule{display:inline-block;position:relative}
+h1 .rule::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.28em;
+  background:var(--amber);opacity:.55;z-index:-1}
+.lede{font-size:17.5px;color:var(--muted);margin:26px 0 0;max-width:30em}
+.notes{margin:34px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.notes li{padding-left:20px;position:relative;margin-bottom:7px}
+.notes li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;background:var(--amber);border-radius:50%}
+
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;
+  padding:16px 34px;border-radius:999px;font-size:17px;letter-spacing:.05em;
+  transition:transform .12s ease,background .2s ease}
+.btn:hover{background:#d14522}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--teal);border:2px solid var(--teal);padding:14px 30px}
+.btn.ghost:hover{background:rgba(2,128,144,.08)}
+.btn-row{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+#quiz{padding-top:7vh}
+.qmeta{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.qnum{font-family:var(--serif);font-size:15px;color:var(--teal);font-weight:700;letter-spacing:.08em}
+.qtag{font-size:13.5px;color:var(--muted)}
+.qtext{font-family:var(--serif);font-weight:700;font-size:clamp(24px,5.6vw,33px);
+  line-height:1.5;margin:0 0 32px;letter-spacing:.015em}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:block;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;
+  padding:17px 20px 17px 18px;line-height:1.55;font-size:16.5px;
+  transition:border-color .16s ease,background .16s ease,transform .1s ease;position:relative}
+.opt:hover{border-color:var(--teal)}
+.opt:active{transform:scale(.995)}
+.opt.picked{border-color:var(--orange);background:#FFF4EF;border-width:2px}
+.opt .mark{display:inline-block;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--line);margin-right:12px;vertical-align:-6px;
+  text-align:center;line-height:24px;font-size:14px;font-weight:700;color:var(--muted);
+  transition:all .16s ease}
+.opt.picked .mark{background:var(--orange);border-color:var(--orange);color:#fff}
+.opt .txt{display:inline;vertical-align:middle}
+.nav{margin-top:30px;display:flex;justify-content:space-between;align-items:center}
+.back{font-size:15px;color:var(--muted);padding:8px 0}
+.back:hover{color:var(--teal)}
+.count{font-size:14px;color:var(--muted)}
+
+#done{padding-top:16vh}
+#done h2{font-family:var(--serif);font-size:clamp(28px,6.5vw,40px);margin:0 0 16px;line-height:1.4}
+#status{font-size:15px;color:var(--muted);margin-top:22px;min-height:24px}
+
+#results{padding-top:6vh}
+.rhead{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:34px}
+.rhead h2{font-family:var(--serif);font-size:clamp(26px,6vw,36px);margin:0 0 10px;line-height:1.35}
+.tally{font-size:16px;color:var(--muted);margin:0}
+.tally b{font-family:var(--serif);font-size:30px;color:var(--orange);font-weight:700;margin:0 3px;
+  font-variant-numeric:tabular-nums}
+.live{font-size:13px;color:var(--teal);margin-left:10px}
+.block{margin-bottom:40px}
+.block .q{font-family:var(--serif);font-weight:700;font-size:19.5px;line-height:1.55;margin:0 0 6px}
+.echo{font-size:14.5px;color:var(--teal);margin:0 0 16px}
+.bar{margin-bottom:13px}
+.blabel{display:flex;justify-content:space-between;gap:14px;font-size:15px;margin-bottom:6px;align-items:baseline}
+.yours{font-size:11.5px;background:var(--orange);color:#fff;border-radius:999px;
+  padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap;font-weight:700}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.track{height:11px;background:rgba(18,52,59,.07);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.c0{background:var(--teal)} .c1{background:var(--amber)} .c2{background:var(--orange)} .c3{background:var(--slate)}
+.foot{border-top:1px solid var(--line);margin-top:44px;padding-top:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.link{font-size:14.5px;color:var(--teal);text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.warn{background:#FFF4EF;border-left:3px solid var(--orange);padding:14px 16px;
+  font-size:14.5px;margin-bottom:28px;border-radius:0 8px 8px 0;line-height:1.65}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:480px){.wrap{padding:0 18px 70px 22px}.opt{padding:15px 16px}}
+</style>
+</head>
+<body>
+<div id="spine"><div id="spineFill"></div></div>
+<div class="wrap">
+
+<section id="intro" class="screen on">
+  <p class="kicker">愛迪樂健康促進團隊　線上調查</p>
+  <h1>十個問題，<br><span class="rule">沒有一題有標準答案</span></h1>
+  <p class="lede">關於變老這件事，我們很少認真問過自己。這十題不是知識測驗，每一個選項都有人選、也都說得出理由。</p>
+  <ul class="notes">
+    <li>完全匿名，不會問你的姓名或聯絡方式</li>
+    <li>大約兩分鐘，一頁一題</li>
+    <li>作答完會看到目前所有人的統計，你的答案也會計入其中讓其他人看見</li>
+  </ul>
+  <div class="btn-row">
+    <button class="btn" id="start">開始作答</button>
+    <button class="btn ghost" id="peek">先看大家怎麼選</button>
+  </div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="qmeta"><span class="qnum" id="qnum"></span><span class="qtag" id="qtag"></span></div>
+  <h2 class="qtext" id="qtext"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="nav">
+    <button class="back" id="back">← 上一題</button>
+    <span class="count" id="count"></span>
+  </div>
+</section>
+
+<section id="done" class="screen">
+  <h2>十題都答完了。</h2>
+  <p class="lede">你剛剛做的每一個決定，其實有很多人也正在替自己或家人做。看看他們怎麼選。</p>
+  <div class="btn-row"><button class="btn" id="toResults">看看大家怎麼選</button></div>
+  <p id="status"></p>
+</section>
+
+<section id="results" class="screen">
+  <div id="notice"></div>
+  <div class="rhead">
+    <h2>大家是這樣想的</h2>
+    <p class="tally">目前已有 <b id="total">–</b> 人作答<span class="live" id="live"></span></p>
+  </div>
+  <div id="blocks"></div>
+  <div class="foot">
+    <button class="link" id="refresh">立即更新</button>
+    <button class="link" id="export">下載統計結果（CSV）</button>
+    <button class="link" id="share">複製分享連結</button>
+    <button class="link" id="retake">重新作答</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ═════════════════════════════════════════════════════════════
+   ① 這裡貼上你的 Apps Script 網址（部署後會拿到，結尾是 /exec）
+   ═════════════════════════════════════════════════════════════ */
+const API = "https://script.google.com/macros/s/AKfycbzpzjYJAmqVcqwh-twbcZt9n3z6nFK_fZsA-rwnznQbkbKfyIVUu2DUYwoNuJ1XqgdH/exec";
+
+/* ═════════════════════════════════════════════════════════════
+   ② 題庫：要改題目、改選項，只改這裡就好。
+      注意：正式上線後若更動題數或選項順序，舊資料的統計會對不起來。
+   ═════════════════════════════════════════════════════════════ */
+const QUESTIONS = [
+  { tag:"定義", q:"你覺得，幾歲開始算「老人」？", o:[
+    "65 歲，法定就是這樣",
+    "75 歲，現在的 65 歲根本還在上班",
+    "從他開始需要別人幫忙的那一天",
+    "從他自己覺得「我老了」的那一刻"]},
+  { tag:"恐懼", q:"想到自己老後，你最怕的是哪一件？", o:[
+    "沒有錢",
+    "忘記自己是誰",
+    "變成別人的負擔",
+    "一個人死掉，很久才被發現"]},
+  { tag:"失智", q:"如果有一項檢查，能告訴你未來五年會不會失智，你要不要做？", o:[
+    "要，越早知道越好準備",
+    "不要，知道了會毀掉我現在的日子",
+    "我要知道，但不要讓家人知道",
+    "讓家人知道就好，我自己不要知道"]},
+  { tag:"照顧", q:"如果你明天中風，需要長期有人照顧，你最希望誰照顧你？", o:[
+    "配偶或伴侶",
+    "子女",
+    "專業照服員或機構",
+    "誰都不要，我不想被照顧"]},
+  { tag:"金錢", q:"照顧父母需要一大筆錢。你覺得該先花誰的？", o:[
+    "先花父母的存款，那本來就是他們的老本",
+    "先花我的，那筆錢留給他們安心",
+    "都省，挑最便宜的方案就好",
+    "攤開來講，讓父母自己決定要花多少"]},
+  { tag:"自主", q:"失智的長輩想自己出門散步，有走失的風險。你會？", o:[
+    "幫他戴定位器，然後讓他去",
+    "一定要有人陪，不然不能出門",
+    "不要出門，安全最重要",
+    "讓他去，走失的風險是他人生的一部分"]},
+  { tag:"駕駛", q:"你發現爸媽開車已經很危險了。你會怎麼做？", o:[
+    "直接把鑰匙收起來",
+    "拜託醫生或監理站當那個壞人",
+    "陪他練、設條件（只白天、只走熟路）",
+    "不介入，那是他的自由"]},
+  { tag:"居住", q:"你 80 歲，身體退化了，而錢只夠選一種。你選？", o:[
+    "住自己家，搭配居家服務",
+    "搬去跟子女住",
+    "花錢住有照顧的銀髮住宅",
+    "住機構，至少 24 小時有人"]},
+  { tag:"善終", q:"你已經無法表達意見。插管可以再活半年，但你不會清醒。你希望？", o:[
+    "救到底，活著就有希望",
+    "不要插管",
+    "讓家人決定，他們比較知道怎麼辦",
+    "我現在就要簽好預立醫療決定，不該讓家人扛"]},
+  { tag:"眼光", q:"下面四句話都是好意。哪一句你聽了最刺耳？", o:[
+    "「阿公你好厲害喔，這麼老還會用手機！」",
+    "「這個你不懂啦，我來就好。」",
+    "「都幾歲了還想學這個？」",
+    "「不要動不要動，坐著就好。」"]}
+];
+
+/* ═════════════════════════════════════════════════════════════
+   資料存取層
+   ── 送出：POST 到 Apps Script，寫進 Google 試算表
+   ── 讀取：GET 回統計數字（不回傳原始資料，比較快也比較安全）
+   ── Content-Type 用 text/plain 是刻意的：這樣瀏覽器不會發
+      預檢請求，Apps Script 才不會擋下來。不要改成 application/json。
+   ═════════════════════════════════════════════════════════════ */
+const READY = API && API.indexOf("PASTE_YOUR") === -1;
+const MINE_KEY = "elder-survey-mine";
+
+const Store = {
+  blank(){ return { counts: QUESTIONS.map(()=>[0,0,0,0]), total:0 }; },
+
+  async load(){
+    if(!READY) return null;
+    const r = await fetch(API + "?t=" + Date.now(), { method:"GET" });
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error || "read failed");
+    return this.normalize(d.stats);
+  },
+
+  async submit(answers){
+    if(!READY) throw new Error("API not set");
+    const payload = {
+      code: answers.join(","),
+      texts: answers.map((p,i)=> p==null ? "" : QUESTIONS[i].o[p])
+    };
+    const r = await fetch(API, {
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error || "write failed");
+    return this.normalize(d.stats);
+  },
+
+  normalize(s){
+    const base = this.blank();
+    if(!s) return base;
+    base.total = s.total || 0;
+    (s.counts || []).forEach((row,i)=>{ if(base.counts[i]) base.counts[i] = row; });
+    return base;
+  },
+
+  /* 本機紀錄：避免同一個人重複作答。無痕視窗或清快取後會失效，
+     這是輕量防重複，不是嚴格控管。 */
+  loadMine(){
+    try{ const v = localStorage.getItem(MINE_KEY); return v ? JSON.parse(v) : null; }
+    catch(e){ return null; }
+  },
+  saveMine(answers){
+    try{ localStorage.setItem(MINE_KEY, JSON.stringify({answers, t:Date.now()})); }catch(e){}
+  },
+  clearMine(){
+    try{ localStorage.removeItem(MINE_KEY); }catch(e){}
+  }
+};
+
+/* ═════════════════════════════════════════════════════════════
+   流程
+   ═════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+let answers = new Array(QUESTIONS.length).fill(null);
+let idx = 0, myAnswers = null, data = null, submitting = false, timer = null;
+
+function show(name){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  $(name).classList.add("on");
+  window.scrollTo(0,0);
+  clearInterval(timer);
+  if(name === "results" && READY){
+    timer = setInterval(()=>quietRefresh(), 15000);
+  }
+}
+function spine(pct){ $("spineFill").style.height = pct + "%"; }
+
+function renderQ(){
+  const item = QUESTIONS[idx];
+  $("qnum").textContent = String(idx+1).padStart(2,"0");
+  $("qtag").textContent = item.tag;
+  $("qtext").textContent = item.q;
+  $("count").textContent = (idx+1) + " / " + QUESTIONS.length;
+  $("back").style.visibility = idx === 0 ? "hidden" : "visible";
+  const box = $("opts");
+  box.innerHTML = "";
+  item.o.forEach((text,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[idx]===i ? " picked" : "");
+    b.innerHTML = '<span class="mark">' + "ABCD"[i] + '</span><span class="txt"></span>';
+    b.querySelector(".txt").textContent = text;
+    b.addEventListener("click", ()=>pick(i));
+    box.appendChild(b);
+  });
+  spine((idx / QUESTIONS.length) * 100);
+}
+
+function pick(i){
+  answers[idx] = i;
+  [...$("opts").children].forEach((el,n)=>el.classList.toggle("picked", n===i));
+  const wait = window.matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 340;
+  setTimeout(()=>{
+    if(idx < QUESTIONS.length-1){ idx++; renderQ(); }
+    else { spine(100); show("done"); send(); }
+  }, wait);
+}
+
+async function send(){
+  if(submitting) return;
+  submitting = true;
+  myAnswers = answers.slice();
+  $("toResults").disabled = true;
+  $("status").textContent = "正在送出你的答案…";
+  try{
+    data = await Store.submit(answers);
+    Store.saveMine(answers);
+    $("status").textContent = "已送出，你的答案已經算進統計裡了。";
+  }catch(e){
+    $("status").textContent = "答案沒能送出，可能是網路不穩。你仍然可以看到目前的統計。";
+    try{ data = await Store.load(); }catch(e2){ data = null; }
+  }
+  $("toResults").disabled = false;
+}
+
+async function quietRefresh(){
+  try{
+    const d = await Store.load();
+    if(d && d.total !== (data && data.total)){ data = d; renderResults(); }
+    $("live").textContent = "數據每 15 秒自動更新";
+  }catch(e){}
+}
+
+function renderResults(){
+  const d = data || Store.blank();
+  $("total").textContent = d.total.toLocaleString("zh-TW");
+
+  let msg = "";
+  if(!READY){
+    msg = "尚未設定後端網址。請打開 index.html，把最上面的 API 換成你的 Apps Script 網址。";
+  }else if(data === null){
+    msg = "讀不到統計資料。請確認 Apps Script 已部署成「任何人」都能存取，網址結尾是 /exec。";
+  }else if(d.total === 0){
+    msg = "目前還沒有人作答，圖表會在有人送出後開始長出來。把連結分享出去吧。";
+  }
+  $("notice").innerHTML = msg ? '<div class="warn"></div>' : "";
+  if(msg) $("notice").firstChild.textContent = msg;
+
+  const box = $("blocks");
+  box.innerHTML = "";
+  QUESTIONS.forEach((item,qi)=>{
+    const counts = d.counts[qi] || [0,0,0,0];
+    const sum = counts.reduce((a,b)=>a+b,0);
+    const mine = myAnswers ? myAnswers[qi] : null;
+
+    const sec = document.createElement("div");
+    sec.className = "block";
+    const h = document.createElement("p");
+    h.className = "q";
+    h.textContent = (qi+1) + ". " + item.q;
+    sec.appendChild(h);
+
+    if(mine != null && sum > 0){
+      const pct = Math.round(counts[mine]/sum*100);
+      const e = document.createElement("p");
+      e.className = "echo";
+      e.textContent = pct >= 50 ? "你的選擇和 " + pct + "% 的人一樣，是這題的多數。"
+                    : pct <= 15 ? "只有 " + pct + "% 的人跟你選一樣。"
+                                : "有 " + pct + "% 的人跟你選一樣。";
+      sec.appendChild(e);
+    }
+
+    item.o.forEach((text,oi)=>{
+      const n = counts[oi] || 0;
+      const pct = sum ? (n/sum*100) : 0;
+      const row = document.createElement("div"); row.className = "bar";
+      const label = document.createElement("div"); label.className = "blabel";
+      const left = document.createElement("span"); left.textContent = text;
+      if(mine === oi){
+        const tag = document.createElement("span");
+        tag.className = "yours"; tag.textContent = "你的選擇";
+        left.appendChild(tag);
+      }
+      const right = document.createElement("span");
+      right.className = "pct";
+      right.textContent = Math.round(pct) + "%　" + n;
+      label.append(left, right);
+      const track = document.createElement("div"); track.className = "track";
+      const fill = document.createElement("div"); fill.className = "fill c" + oi;
+      track.appendChild(fill);
+      row.append(label, track);
+      sec.appendChild(row);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ fill.style.width = pct + "%"; }));
+    });
+    box.appendChild(sec);
+  });
+}
+
+function statsCSV(d){
+  const rows = [["題號","題目","選項","人數","百分比"]];
+  QUESTIONS.forEach((item,qi)=>{
+    const c = d.counts[qi] || [0,0,0,0];
+    const sum = c.reduce((a,b)=>a+b,0);
+    item.o.forEach((t,oi)=>{
+      rows.push([qi+1, item.q, t, c[oi]||0, sum ? Math.round(c[oi]/sum*100)+"%" : "0%"]);
+    });
+  });
+  rows.push([], ["總作答人數", d.total]);
+  return "\uFEFF" + rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+}
+
+/* 事件 */
+$("start").addEventListener("click", ()=>{ show("quiz"); renderQ(); });
+
+$("peek").addEventListener("click", async ()=>{
+  const mine = Store.loadMine();
+  if(mine) myAnswers = mine.answers;
+  try{ data = await Store.load(); }catch(e){ data = null; }
+  renderResults(); show("results"); spine(100);
+});
+
+$("back").addEventListener("click", ()=>{ if(idx>0){ idx--; renderQ(); } });
+
+$("toResults").addEventListener("click", async ()=>{
+  if(!data){ try{ data = await Store.load(); }catch(e){ data = null; } }
+  renderResults(); show("results");
+});
+
+$("refresh").addEventListener("click", async ()=>{
+  $("total").textContent = "…";
+  try{ data = await Store.load(); }catch(e){ data = null; }
+  renderResults();
+});
+
+$("export").addEventListener("click", ()=>{
+  const blob = new Blob([statsCSV(data || Store.blank())], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "長者議題調查統計_" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$("share").addEventListener("click", async (e)=>{
+  try{
+    await navigator.clipboard.writeText(location.href.split("#")[0]);
+    e.target.textContent = "連結已複製";
+    setTimeout(()=>{ e.target.textContent = "複製分享連結"; }, 2000);
+  }catch(err){
+    e.target.textContent = "請手動複製網址列";
+  }
+});
+
+$("retake").addEventListener("click", ()=>{
+  Store.clearMine();
+  answers = new Array(QUESTIONS.length).fill(null);
+  myAnswers = null; idx = 0; submitting = false;
+  show("quiz"); renderQ();
+});
+
+/* 啟動 */
+(function(){
+  const mine = Store.loadMine();
+  if(mine && mine.answers){
+    myAnswers = mine.answers;
+    $("peek").textContent = "你填過了，直接看結果";
+  }
+})();
+</script>
+</body>
+</html>
